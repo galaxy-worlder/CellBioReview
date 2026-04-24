@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>细胞生物学复习系统 (Pro结构化版)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <div class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+        <i class="fas fa-dna"></i> <span>细胞生物学 Pro</span>
+    </div>
+    <div class="header-controls">
+        <div id="stats" style="font-size: 0.9rem; color: var(--text-light);">0/0</div>
+        <button class="theme-btn" onclick="toggleTheme()" title="切换暗黑模式"><i class="fas fa-moon"></i></button>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar">
+        <div class="filter-group">
+            <h3>学习模式</h3>
+            <div class="filter-item active" onclick="setMode('sequential')" id="mode-seq">
+                <span><i class="fas fa-list-ol"></i> 顺序复习</span>
+            </div>
+            <div class="filter-item" onclick="setMode('smart')" id="mode-smart">
+                <span><i class="fas fa-brain"></i> 智能复习 (Anki)</span>
+                <span class="badge" id="dueCount">0</span>
+            </div>
+            <div class="filter-item" onclick="setMode('starred')" id="mode-star">
+                <span><i class="fas fa-star"></i> 重点收藏</span>
+                <span class="badge" id="starCount">0</span>
+            </div>
+            <div class="filter-item" onclick="setMode('priority')" id="mode-priority">
+                <span><i class="fas fa-fire" style="color:var(--accent)"></i> 重难点突击</span>
+                <span class="badge" id="priorityCount">0</span>
+            </div>
+        </div>
+
+        <div class="filter-group" id="chapterFilterGroup">
+            <h3>章节筛选</h3>
+            <div class="filter-item active" onclick="setChapter('all', this)"><span>📚 全部章节</span></div>
+            <div class="filter-item" onclick="setChapter('ch1', this)"><span>第1章 绪论</span></div>
+            <div class="filter-item" onclick="setChapter('ch3', this)"><span>第3章 质膜</span></div>
+            <div class="filter-item" onclick="setChapter('ch4', this)"><span>第4章 跨膜运输</span></div>
+            <div class="filter-item" onclick="setChapter('ch5_7', this)"><span>第5/7章 内膜/能量</span></div>
+            <div class="filter-item" onclick="setChapter('ch6', this)"><span>第6章 蛋白质分选</span></div>
+            <div class="filter-item" onclick="setChapter('ch8', this)"><span>第8章 细胞骨架</span></div>
+            <div class="filter-item" onclick="setChapter('ch9', this)"><span>第9章 细胞核</span></div>
+            <div class="filter-item" onclick="setChapter('ch11', this)"><span>第11章 信号转导</span></div>
+            <div class="filter-item" onclick="setChapter('ch12', this)"><span>第12章 分裂分化/死亡</span></div>
+            <div class="filter-item" onclick="setChapter('ch13', this)"><span>第13章 增值调控与癌症</span></div>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="cardContainer" class="card-container">
+            <div class="card">
+                <div class="card-face card-front" style="cursor: default;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i><br><br>正在加载题库...
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-nav" onclick="prevCard()" title="上一题 (←)"><i class="fas fa-arrow-left"></i></button>
+            
+            <div class="center-control-area">
+                <button id="btnShowAnswer" class="btn-reveal" onclick="showAnswer()" title="查看答案 (空格)">👀 查看答案</button>
+                
+                <div id="gradingBtns" class="grading-grid" style="display: none;">
+                    <button class="btn-grade bg-again" onclick="rateCard(0)">重来<br><span>1min</span></button>
+                    <button class="btn-grade bg-hard" onclick="rateCard(1)">模糊<br><span>10min</span></button>
+                    <button class="btn-grade bg-good" onclick="rateCard(2)">熟悉<br><span>1d</span></button>
+                    <button class="btn-grade bg-easy" onclick="rateCard(3)">简单<br><span>4d</span></button>
+                </div>
+            </div>
+
+            <button class="btn-nav" onclick="nextCard()" title="下一题 (→)"><i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
